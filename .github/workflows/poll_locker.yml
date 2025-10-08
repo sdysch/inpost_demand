@@ -11,7 +11,6 @@ on:
 env:
   PYTHON_VERSION: '3.12'
 
-# reusable steps
 jobs:
   # CI / PR checks
   ci:
@@ -21,17 +20,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - &setup-python
-        name: Setup Python & dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -e '.[dev]'
-        shell: bash
+      # Setup Python
+      - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
 
-      # lint
+      # Install dependencies
+      - &install-deps
+        name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .[dev]
+        shell: bash
+
+      # Lint
       - name: Lint with black
         run: black --check src tests
 
@@ -47,8 +50,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Reuse Python setup + pip caching from CI
-      - *setup-python
+      # Setup Python
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      # Install dependencies (reuse anchor)
+      - *install-deps
 
       - name: Run poller
         env:
