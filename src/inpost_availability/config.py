@@ -7,6 +7,7 @@ from inpost_availability.logging import setup_logger
 
 logger = setup_logger(__name__)
 
+
 def load_config(path='config.yaml'):
     logger.info(f'Loading configuration from {path}')
     if not os.path.exists(path):
@@ -24,4 +25,3 @@ def load_config(path='config.yaml'):
         'name': db_name,
         'collection': collection,
     }
-

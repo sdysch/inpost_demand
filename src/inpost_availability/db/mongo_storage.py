@@ -55,4 +55,3 @@ def insert_availability(data: dict, locker_id: str, availability_timestamp: str)
         collection.insert_one(doc)
     except Exception as e:
         logger.error(f'Failed to insert document: {e}')
-

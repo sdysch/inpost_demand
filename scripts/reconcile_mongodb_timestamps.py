@@ -73,7 +73,9 @@ def migrate():
 
         src.rename(BACKUP_COLLECTION)
         temp.rename(SRC_COLLECTION)
-        print(f'Migration complete.\n   Backup: {BACKUP_COLLECTION}\n   Active: {SRC_COLLECTION}')
+        print(
+            f'Migration complete.\n   Backup: {BACKUP_COLLECTION}\n   Active: {SRC_COLLECTION}'
+        )
 
     except Exception as e:
         print(f'Rename failed: {e}')
