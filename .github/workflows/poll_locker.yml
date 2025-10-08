@@ -1,0 +1,47 @@
+name: Poll InPost locker
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'  # every 5 minutes
+  workflow_dispatch:
+
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Cache pip packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('pyproject.toml', 'requirements.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
+      - name: Cache conda environment
+        uses: actions/cache@v4
+        with:
+          path: ~/.conda/envs
+          key: ${{ runner.os }}-conda-${{ hashFiles('environment.yml') }}
+          restore-keys: |
+            ${{ runner.os }}-conda-
+
+
+      - name: Install package
+        run: |
+          pip install -e .
+
+      - name: Run poller
+        env:
+          MONGO_URI: ${{ secrets.MONGO_URI }}
+          LOCKER_ID: ${{ secrets.LOCKER_ID }}
+        run: |
+          python -m inpost_availability.api.poll_locker --locker-id $LOCKER_ID
+
+
