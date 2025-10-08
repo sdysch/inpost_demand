@@ -29,6 +29,7 @@ where = ['src']
 dev = [
   'black==25.9.0',
   'pre_commit==4.3.0',
+  'pytest==8.4.2',
 ]
 
 [tool.black]
@@ -49,3 +50,9 @@ exclude = '''
   | dist
 )/
 '''
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-ra -q"
+testpaths = ["tests"]
+python_files = ["test_*.py"]

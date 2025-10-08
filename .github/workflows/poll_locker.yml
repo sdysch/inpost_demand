@@ -1,47 +1,66 @@
-name: Poll InPost locker
+name: InPost locker CI & polling
 
 on:
   schedule:
-    - cron: '*/5 * * * *'  # every 5 minutes
+    - cron: '*/5 * * * *' # every 5 minutes
   workflow_dispatch:
+  pull_request:
+    branches:
+      - main
+
+env:
+  PYTHON_VERSION: '3.12'
 
 jobs:
-  poll:
+  # CI / PR checks
+  ci:
     runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
 
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Python
+      # Setup Python
+      - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: ${{ env.PYTHON_VERSION }}
 
-      - name: Cache pip packages
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/pip
-          key: ${{ runner.os }}-pip-${{ hashFiles('pyproject.toml', 'requirements.txt') }}
-          restore-keys: |
-            ${{ runner.os }}-pip-
-      - name: Cache conda environment
-        uses: actions/cache@v4
-        with:
-          path: ~/.conda/envs
-          key: ${{ runner.os }}-conda-${{ hashFiles('environment.yml') }}
-          restore-keys: |
-            ${{ runner.os }}-conda-
-
-
-      - name: Install package
+      # Install dependencies
+      - &install-deps
+        name: Install dependencies
         run: |
-          pip install -e .
+          python -m pip install --upgrade pip
+          pip install -e .[dev]
+        shell: bash
+
+      # Lint
+      - name: Lint with black
+        run: black --check src tests
+
+      # Run tests
+      - name: Run tests
+        run: pytest -v tests
+
+  # Scheduled Polling
+  poll:
+    runs-on: ubuntu-latest
+    if: github.event_name != 'pull_request'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # Setup Python
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      # Install dependencies (reuse anchor)
+      - *install-deps
 
       - name: Run poller
         env:
           MONGO_URI: ${{ secrets.MONGO_URI }}
           LOCKER_ID: ${{ secrets.LOCKER_ID }}
-        run: |
-          python -m inpost_availability.api.poll_locker --locker-id $LOCKER_ID
-
-
+        run: python -m inpost_availability.api.poll_locker --locker-id $LOCKER_ID

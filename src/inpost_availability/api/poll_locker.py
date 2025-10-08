@@ -33,6 +33,7 @@ def main(args):
     # store data
     logger.info(f'Storing data to MongoDB')
     from inpost_availability.db.mongo_storage import insert_availability
+
     insert_availability(data, args.locker_id, availability_timestamp)
     logger.info(f'Done')
 
@@ -40,11 +41,7 @@ def main(args):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Poll InPost locker availability.')
 
-    parser.add_argument(
-        '-i', '--locker-id',
-        required=True,
-        help='Locker ID to poll'
-    )
+    parser.add_argument('-i', '--locker-id', required=True, help='Locker ID to poll')
 
     args = parser.parse_args()
 
