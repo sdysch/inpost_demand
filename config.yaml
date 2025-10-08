@@ -1,0 +1,4 @@
+database:
+  uri: ${MONGO_URI}
+  name: inpost
+  collection: locker_availability_fixed
