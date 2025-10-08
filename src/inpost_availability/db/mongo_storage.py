@@ -44,7 +44,11 @@ def insert_availability(data: dict, locker_id: str, availability_timestamp: str)
     locker_availability = data['items'][0]['locker_availability']
     status = locker_availability['status']
     details = locker_availability['details']
-    details_small, details_medium, details_large = details['A'], details['B'], details['C']
+    details_small, details_medium, details_large = (
+        details['A'],
+        details['B'],
+        details['C'],
+    )
 
     doc = {
         'locker_id': locker_id,
@@ -61,4 +65,3 @@ def insert_availability(data: dict, locker_id: str, availability_timestamp: str)
         collection.insert_one(doc)
     except Exception as e:
         logger.error(f'Failed to insert document: {e}')
-
