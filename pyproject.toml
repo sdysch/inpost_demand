@@ -1,0 +1,51 @@
+[build-system]
+requires = ['setuptools>=61.0']
+build-backend = 'setuptools.build_meta'
+
+[project]
+name = 'inpost_availability'
+version = '0.1.0'
+description = 'Collecting parcel locker availability data from InPost.'
+authors = [
+  { name = 'Sam Salling-Dysch', email = 'sdysch94+frominpostgit@gmail.com' }
+]
+readme = 'README.md'
+requires-python = '>=3.12'
+
+dependencies = [
+  'matplotlib==3.10.6',
+  'numpy==2.3.3',
+  'pandas==2.3.2',
+  'pymongo==4.15.3',
+  'requests==2.32.3',
+  'seaborn==0.13.2',
+  'tqdm==4.67.1',
+]
+
+[tool.setuptools.packages.find]
+where = ['src']
+
+[project.optional-dependencies]
+dev = [
+  'black==25.9.0',
+  'pre_commit==4.3.0',
+]
+
+[tool.black]
+line-length = 88
+skip-string-normalization = true
+target-version = ['py312']
+include = '\.pyi?$'
+exclude = '''
+/(
+    \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | _build
+  | buck-out
+  | build
+  | dist
+)/
+'''

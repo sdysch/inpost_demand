@@ -1,0 +1,6 @@
+name: inpost-availability
+channels:
+  - defaults
+dependencies:
+  - python=3.12
+prefix: /home/sdysch/miniconda3/envs/inpost-availability
