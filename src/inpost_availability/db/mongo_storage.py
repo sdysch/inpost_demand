@@ -8,7 +8,7 @@ from inpost_availability.logging import setup_logger
 
 MONGO_URI = os.getenv('MONGO_URI')
 DB_NAME = 'inpost'
-COLLECTION_NAME = 'locker_availability'
+COLLECTION_NAME = 'locker_availability_fixed'
 
 _client = None
 
