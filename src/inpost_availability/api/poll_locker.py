@@ -1,6 +1,6 @@
 import argparse
 import requests
-from datetime import datetime
+from datetime import datetime, timezone
 
 # local imports
 from inpost_availability.api.endpoints import POINTS
@@ -28,7 +28,7 @@ def main(args):
 
     # get data
     data = poll_locker(args.locker_id)
-    availability_timestamp = datetime.now().isoformat()
+    availability_timestamp = datetime.now(timezone.utc).isoformat()
 
     # store data
     logger.info(f'Storing data to MongoDB')
