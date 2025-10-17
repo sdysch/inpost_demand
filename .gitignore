@@ -1,2 +1,5 @@
 secrets.yml
 TODO.txt
+
+data/*
+!data/.gitkeep
