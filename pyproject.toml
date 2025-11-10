@@ -29,7 +29,7 @@ where = ['src']
 dev = [
   'black==25.9.0',
   'pre_commit==4.3.0',
-  'pytest==8.4.2',
+  'pytest==9.0.0',
 ]
 
 [tool.black]
