@@ -28,7 +28,7 @@ where = ['src']
 [project.optional-dependencies]
 dev = [
   'black==25.9.0',
-  'pre_commit==4.3.0',
+  'pre_commit==4.4.0',
   'pytest==8.4.2',
 ]
 
